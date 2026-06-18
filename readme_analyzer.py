@@ -100,4 +100,4 @@ if __name__ == "__main__":
     with open("analyzed_repos_enriched.json", "w") as f:
         json.dump(repos, f, indent=4, ensure_ascii=False)
 
-    print("Process completed. Output saved to analyzed_repos_enriched.json.")
+    print("Process completed. Output saved to analyzed_repos_enriched.json")
