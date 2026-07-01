@@ -195,33 +195,6 @@ class GeminiProvider(LLMProvider):
         )
         return response.text
 
-class GroqProvider(LLMProvider):
-    """Groq exposes an OpenAI-compatible endpoint."""
-
-    def __init__(self, model_id: str):
-        super().__init__(model_id)
-        if not GROQ_API_KEY:
-            raise RuntimeError("GROQ_API_KEY not set")
-        self._endpoint = "https://api.groq.com/openai/v1/chat/completions"
-        self._headers = {
-            "Authorization": f"Bearer {GROQ_API_KEY}",
-            "Content-Type": "application/json",
-        }
-
-    def infer(self, prompt: str) -> str:
-        groq_limiter.wait()
-
-        payload = {
-            "model": self.model_id,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.0,
-            "response_format": {"type": "json_object"},
-        }
-        r = requests.post(
-            self._endpoint, headers=self._headers, json=payload, timeout=60
-        )
-        r.raise_for_status()
-        return r.json()["choices"][0]["message"]["content"]
 
 
 def make_provider(provider: str, model_id: str) -> LLMProvider:
