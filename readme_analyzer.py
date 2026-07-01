@@ -47,7 +47,6 @@ MODELS: list[tuple[str, str, str]] = [
     ("ollama", "mistral:latest",       "mistral-7b"),
     ("ollama", "llama3.2:3b",          "llama-3.2-3b"),
     ("gemini", "gemini-3.1-flash-lite", "gemini-3.1-flash-lite"),
-    ("groq", "llama-3.3-70b-versatile", "groq-llama-3.3-70b-versatile"),
 ]
 
 N_RUNS = 1
