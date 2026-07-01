@@ -49,7 +49,7 @@ MODELS: list[tuple[str, str, str]] = [
     ("gemini", "gemini-3.1-flash-lite", "gemini-3.1-flash-lite"),
 ]
 
-N_RUNS = 1
+N_RUNS = 3
 README_CHAR_LIMIT = 30_000
 REQUEST_DELAY_SECONDS = 1.0
 
